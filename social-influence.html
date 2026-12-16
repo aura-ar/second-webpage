@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Influence Nudge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="environmental-cost-chart/environmental-chart.css">
+    <link rel="stylesheet" href="nudge-page.css">
+</head>
+<body data-nudge-value="3">
+    <main class="container">
+        <header class="page-header">
+            <h1>Our Sandwiches</h1>
+            <p>Select one of the options below to view more information.</p>
+            <p><strong>We cannot guarantee the absence of allergens in any of our products. Cross Contamination is Possible.</strong></p>
+        </header>
+
+        <div class="image-row" id="sandwich-menu"></div>
+        <section class="nudge-content" aria-label="Social influence nudge">
+            <!-- Add social influence nudge content here. -->
+        </section>
+        <div class="environmental-chart nudge-page-chart"></div>
+    </main>
+
+    <details class="container researcher-controls">
+        <summary>Researcher controls</summary>
+        <label for="bandit-url">WebSocket server URL:</label>
+        <input id="bandit-url" type="url" value="ws://127.0.0.1:8765">
+        <button type="button" id="connect-bandit">Reconnect</button>
+        <button type="button" id="disconnect-bandit" disabled>Disconnect</button>
+        <p id="bandit-status" role="status" aria-live="polite">Connecting to bandit…</p>
+        <p>Resend current signal values when the page reconnects.</p>
+    </details>
+
+    <script src="environmental-cost-chart/environmental-data.js" defer></script>
+    <script src="environmental-cost-chart/environmental-chart.js" defer></script>
+    <script src="nudge-page.js" defer></script>
+</body>
+</html>

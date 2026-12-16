@@ -13,105 +13,54 @@
         .researcher-setup { text-align: center; padding: 2rem; }
         .researcher-setup select,
         .researcher-setup button { font: inherit; padding: 0.7rem; margin: 0.5rem; min-height: 44px; }
+        .bandit-connection { max-width: 700px; margin: 2rem auto 1rem; text-align: center; }
+        .bandit-connection > summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #f2f2f2;
+        }
+        .bandit-connection[open] > summary { margin-bottom: 1rem; }
+        .bandit-connection input { width: min(100%, 24rem); font: inherit; padding: 0.7rem; }
+        .bandit-connection button { min-height: 44px; margin: 0.5rem; }
+        .food-item.bandit-selected {
+            outline: 4px solid #1565c0;
+            outline-offset: 3px;
+            box-shadow: 0 0 0 6px rgba(21, 101, 192, 0.2);
+        }
     </style>
 </head>
 <body>
 
-    <!-- This setup screen is shown only if no condition has been saved. -->
+    <!-- This setup screen is shown only if no nudge page has been saved. -->
     <div id="setup" class="container researcher-setup" hidden>
         <h1>Experiment Setup</h1>
-        <label for="condition-selector">Select the participant's condition:</label>
-        <select id="condition-selector">
-            <option value="">Choose a condition</option>
-            <option value="1">Prawn Mayo</option>
-            <option value="2">Egg & Watercress</option>
-            <option value="3">BLT</option>
-            <option value="4">Cheese & Red Onion</option>
-            <option value="5">Chicken and Beechwood Smoked Bacon</option>
+        <label for="nudge-selector">Select a nudge page for manual preview:</label>
+        <select id="nudge-selector">
+            <option value="">Choose a nudge page</option>
+            <option value="1">Anchoring</option>
+            <option value="2">Warning</option>
+            <option value="3">Social influence</option>
+            <option value="4">Default</option>
+            <option value="5">Emotional</option>
         </select>
-        <button type="button" id="start-experiment">Start Experiment</button>
+        <button type="button" id="start-experiment">Show nudge page</button>
         <p id="setup-error" role="alert" hidden></p>
     </div>
 
     <!-- Only one complete version of the main page is visible at a time. -->
     <main class="container" id="experiment" hidden>
-        <!-- ================= Prawn Mayo ================= -->
-        <div data-condition="1" hidden>
+        <!-- ================= NUDGE 2 ================= -->
+        <div data-nudge="2" hidden>
             <header class="page-header">
                 <h1>Our Sandwiches</h1>
                 <p>Select one of the options below to view more information.</p>
                 <p><strong>We cannot guarantee the absence of allergens in any of our products. Cross Contamination is Possible.</strong></p>
             </header>
 
-            
-            <div class="image-row">
-                <div class="food-item">
-                    <a href="PrawnMayo.html" class="food-image-link">
-                        <img src="Images/Prawnx3.png" width="200" height="200" alt="Prawn Mayo">
-                    </a>
-                    <div class="food-text">
-                        <h3>Prawn Mayo</h3>
-                        <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Crustaceans, Mustard, Egg.</p>
-                    </div>
-                </div>
-
-                <div class="food-item">
-                    <a href="EggCress.html" class="food-image-link">
-                        <img src="Images/EggCress.png" width="200" height="200" alt="Egg and Watercress">
-                    </a>
-                    <div class="food-text">
-                        <h3>Egg &amp; Watercress</h3>
-                        <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Mustard, Egg.</p>
-                    </div>
-                </div>
-
-                <div class="food-item">
-                    <a href="BLT.html" class="food-image-link">
-                        <img src="Images/BLT.png" width="200" height="200" alt="BLT">
-                    </a>
-                    <div class="food-text">
-                        <h3>BLT (Bacon, Lettuce, Tomato)</h3>
-                        <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Mustard, Egg.</p>
-                    </div>
-                </div>
-
-                <div class="food-item">
-                    <a href="CheesenOnion.html" class="food-image-link">
-                        <img src="Images/CheesenOnion.png" width="200" height="200" alt="Cheese and Red Onion">
-                    </a>
-                    <div class="food-text">
-                        <h3>Cheese &amp; Red Onion</h3>
-                        <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Mustard, Egg, Milk.</p>
-                    </div>
-                </div>
-
-                <div class="food-item">
-                    <a href="ChickenBacon.html" class="food-image-link">
-                        <img src="Images/ChickenBacon.png" width="200" height="200" alt="Chicken and Beechwood Smoked Bacon">
-                    </a>
-                    <div class="food-text">
-                        <h3>Chicken &amp; Beechwood Smoked Bacon</h3>
-                        <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Mustard, Egg.</p>
-                    </div>
-                </div>
-                
-            </div>
-
-            <div class="positive-nudge">
-                <h1> Did you know? 🌱 </h1>
-                <h2> Our BLT produces 67% less carbon emissions than our highest emission product.</h2>
-            </div>
-        </div>
-
-        <!-- ================= CONDITION 2 ================= -->
-        <div data-condition="2" hidden>
-            <header class="page-header">
-                <h1>Our Sandwiches</h1>
-                <p>Select one of the options below to view more information.</p>
-                <p><strong>We cannot guarantee the absence of allergens in any of our products. Cross Contamination is Possible.</strong></p>
-            </header>
-
-            <!-- Change or add condition 2 content anywhere inside this block. -->
+            <!-- Change or add nudge 2 content anywhere inside this block. -->
             <div class="image-row">
                 <div class="food-item">
                     <a href="PrawnMayo.html" class="food-image-link">
@@ -166,15 +115,15 @@
             </div>
         </div>
 
-        <!-- ================= CONDITION 3 ================= -->
-        <div data-condition="3" hidden>
+        <!-- ================= NUDGE 3 ================= -->
+        <div data-nudge="3" hidden>
             <header class="page-header">
                 <h1>Our Sandwiches</h1>
                 <p>Select one of the options below to view more information.</p>
                 <p><strong>We cannot guarantee the absence of allergens in any of our products. Cross Contamination is Possible.</strong></p>
             </header>
 
-            <!-- Change or add condition 3 content anywhere inside this block. -->
+            <!-- Change or add nudge 3 content anywhere inside this block. -->
             <div class="image-row">
                 <div class="food-item">
                     <a href="PrawnMayo.html" class="food-image-link">
@@ -238,15 +187,15 @@
             </div> -->
         </div>
 
-        <!-- ================= CONDITION 4 ================= -->
-        <div data-condition="4" hidden>
+        <!-- ================= NUDGE 4 ================= -->
+        <div data-nudge="4" hidden>
             <header class="page-header">
                 <h1>Our Sandwiches</h1>
                 <p>Select one of the options below to view more information.</p>
                 <p><strong>We cannot guarantee the absence of allergens in any of our products. Cross Contamination is Possible.</strong></p>
             </header>
 
-            <!-- Change or add condition 4 content anywhere inside this block. -->
+            <!-- Change or add nudge 4 content anywhere inside this block. -->
             <div class="image-row">
                 <div class="food-item">
                     <a href="PrawnMayo.html" class="food-image-link">
@@ -301,15 +250,15 @@
             </div>
         </div>
 
-        <!-- ================= CONDITION 5 ================= -->
-        <div data-condition="5" hidden>
+        <!-- ================= NUDGE 5 ================= -->
+        <div data-nudge="5" hidden>
             <header class="page-header">
                 <h1>Our Sandwiches</h1>
                 <p>Select one of the options below to view more information.</p>
                 <p><strong>We cannot guarantee the absence of allergens in any of our products. Cross Contamination is Possible.</strong></p>
             </header>
 
-            <!-- Change or add condition 5 content anywhere inside this block. -->
+            <!-- Change or add nudge 5 content anywhere inside this block. -->
             <div class="image-row">
                 <div class="food-item">
                     <a href="PrawnMayo.html" class="food-image-link">
@@ -374,59 +323,267 @@
 
     </main>
 
+    <details class="container bandit-connection">
+        <summary>Researcher controls</summary>
+        <section aria-labelledby="bandit-heading">
+            <h2 id="bandit-heading">Bandit connection (optional)</h2>
+            <label for="bandit-url">WebSocket server URL:</label>
+            <input id="bandit-url" type="url" value="ws://127.0.0.1:8765">
+            <button type="button" id="connect-bandit">Connect</button>
+            <button type="button" id="disconnect-bandit" disabled>Disconnect</button>
+            <p id="bandit-status" role="status" aria-live="polite">Not connected.</p>
+            <p>
+                Send separate JSON messages:
+                <code>{"type":"nudge","value":2}</code> and
+                <code>{"type":"sandwich","value":"blt"}</code>.
+                Nudge values are 1–5; sandwich values are prawn, egg, blt, cheese, or chicken
+                (or numbers 1–5 in menu order).
+                Use <code>wss://</code> for a secure hosted page.
+                After navigation to a nudge page, resend the current signal values when the page reconnects.
+            </p>
+        </section>
+    </details>
+
     <script>
-        const storageKey = "sandwichExperimentCondition";
-        const validConditions = ["1", "2", "3", "4", "5"];
+        const nudgeStorageKey = "sandwichExperimentNudge";
+        const legacyNudgeStorageKey = "sandwichExperimentCondition";
+        const sandwichStorageKey = "sandwichExperimentSandwich";
+        const banditUrlStorageKey = "sandwichBanditWebSocketUrl";
+        const validNudges = ["1", "2", "3", "4", "5"];
+        const nudgePages = {
+            "1": "anchoring.html",
+            "2": "warning.html",
+            "3": "social-influence.html",
+            "4": "default.html",
+            "5": "emotional.html"
+        };
+        const sandwichOptions = {
+            prawn: { name: "Prawn Mayo", href: "PrawnMayo.html" },
+            egg: { name: "Egg & Watercress", href: "EggCress.html" },
+            blt: { name: "BLT", href: "BLT.html" },
+            cheese: { name: "Cheese & Red Onion", href: "CheesenOnion.html" },
+            chicken: { name: "Chicken & Beechwood Smoked Bacon", href: "ChickenBacon.html" }
+        };
+        const validSandwiches = Object.keys(sandwichOptions);
         const setup = document.getElementById("setup");
         const experiment = document.getElementById("experiment");
-        const conditionBlocks = document.querySelectorAll("#experiment > [data-condition]");
+        const nudgeBlocks = document.querySelectorAll("#experiment > [data-nudge]");
+        const banditStatus = document.getElementById("bandit-status");
+        const connectBanditButton = document.getElementById("connect-bandit");
+        const disconnectBanditButton = document.getElementById("disconnect-bandit");
+        let banditSocket = null;
+        let selectedNudge = null;
+        let selectedSandwich = null;
 
-        function showExperiment(condition) {
-            if (!validConditions.includes(condition)) return;
-
-            conditionBlocks.forEach(block => {
-                block.hidden = block.dataset.condition !== condition;
-            });
-
-            setup.hidden = true;
-            experiment.hidden = false;
+        function showNudge(nudge) {
+            if (!validNudges.includes(nudge)) return;
+            window.location.replace(nudgePages[nudge]);
         }
 
+        function showSandwich(sandwich) {
+            if (!validSandwiches.includes(sandwich)) return;
+
+            selectedSandwich = sandwich;
+            nudgeBlocks.forEach(block => {
+                block.querySelectorAll(".food-item").forEach(card => {
+                    const link = card.querySelector("a[href]");
+                    card.classList.toggle(
+                        "bandit-selected",
+                        link?.getAttribute("href") === sandwichOptions[sandwich].href
+                    );
+                });
+            });
+        }
+
+        function normalizeNudge(value) {
+            if (typeof value !== "string" && typeof value !== "number") return null;
+            const nudge = String(value);
+            return validNudges.includes(nudge) ? nudge : null;
+        }
+
+        function normalizeSandwich(value) {
+            if (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= validSandwiches.length) {
+                return validSandwiches[value - 1];
+            }
+            return typeof value === "string" && validSandwiches.includes(value) ? value : null;
+        }
+
+        connectBanditButton.addEventListener("click", () => {
+            const url = document.getElementById("bandit-url").value.trim();
+            let parsedUrl;
+            try {
+                parsedUrl = new URL(url);
+            } catch (error) {
+                banditStatus.textContent = "Enter a valid WebSocket URL.";
+                return;
+            }
+
+            if (!["ws:", "wss:"].includes(parsedUrl.protocol)) {
+                banditStatus.textContent = "The URL must use ws:// or wss://.";
+                return;
+            }
+
+            try {
+                localStorage.setItem(banditUrlStorageKey, parsedUrl.href);
+            } catch (error) {
+                banditStatus.textContent = "This browser cannot save the server URL for page changes.";
+                return;
+            }
+
+            if (banditSocket) banditSocket.close();
+
+            try {
+                const socket = new WebSocket(parsedUrl.href);
+                banditSocket = socket;
+                connectBanditButton.disabled = true;
+                disconnectBanditButton.disabled = false;
+                banditStatus.textContent = "Connecting to bandit…";
+
+                socket.addEventListener("open", () => {
+                    if (banditSocket === socket) {
+                        banditStatus.textContent = "Connected. Waiting for nudge and sandwich signals.";
+                    }
+                });
+
+                socket.addEventListener("message", event => {
+                    if (banditSocket !== socket) return;
+
+                    let signal;
+                    try {
+                        signal = JSON.parse(event.data);
+                    } catch (error) {
+                        banditStatus.textContent = "Ignored a message that was not valid JSON.";
+                        return;
+                    }
+
+                    if (!signal || typeof signal !== "object" || Array.isArray(signal)) {
+                        banditStatus.textContent = "Ignored an invalid signal message.";
+                        return;
+                    }
+
+                    if (signal.type === "nudge") {
+                        const nudge = normalizeNudge(signal.value);
+                        if (!nudge) {
+                            banditStatus.textContent = "Ignored an invalid nudge signal; expected a value from 1 to 5.";
+                            return;
+                        }
+
+                        try {
+                            localStorage.setItem(nudgeStorageKey, nudge);
+                        } catch (error) {
+                            banditStatus.textContent = `Received nudge ${nudge}, but could not save it in this browser.`;
+                            return;
+                        }
+
+                        showNudge(nudge);
+                        return;
+                    }
+
+                    if (signal.type === "sandwich") {
+                        const sandwich = normalizeSandwich(signal.value);
+                        if (!sandwich) {
+                            banditStatus.textContent = "Ignored an invalid sandwich signal; check the supported sandwich values.";
+                            return;
+                        }
+
+                        showSandwich(sandwich);
+                        try {
+                            localStorage.setItem(sandwichStorageKey, sandwich);
+                        } catch (error) {
+                            banditStatus.textContent = `Selected ${sandwichOptions[sandwich].name}, but could not save it in this browser.`;
+                            return;
+                        }
+
+                        banditStatus.textContent = selectedNudge
+                            ? `Selected ${sandwichOptions[sandwich].name} on nudge page ${selectedNudge}.`
+                            : `Selected ${sandwichOptions[sandwich].name}. Waiting for a nudge signal.`;
+                        return;
+                    }
+
+                    banditStatus.textContent = "Ignored an unknown signal type; expected nudge or sandwich.";
+                });
+
+                socket.addEventListener("error", () => {
+                    if (banditSocket === socket) {
+                        banditStatus.textContent = "Connection error. Check that the bandit server is running.";
+                    }
+                });
+
+                socket.addEventListener("close", event => {
+                    if (banditSocket === socket) {
+                        banditSocket = null;
+                        connectBanditButton.disabled = false;
+                        disconnectBanditButton.disabled = true;
+                        banditStatus.textContent = event.wasClean
+                            ? "Disconnected."
+                            : "Connection lost. Check the bandit server and reconnect.";
+                    }
+                });
+            } catch (error) {
+                banditSocket = null;
+                connectBanditButton.disabled = false;
+                disconnectBanditButton.disabled = true;
+                banditStatus.textContent = "Could not open the WebSocket connection. Check the URL and browser support.";
+            }
+        });
+
+        disconnectBanditButton.addEventListener("click", () => {
+            const socket = banditSocket;
+            banditSocket = null;
+            connectBanditButton.disabled = false;
+            disconnectBanditButton.disabled = true;
+            if (socket) socket.close();
+            banditStatus.textContent = "Disconnected.";
+        });
+
         document.getElementById("start-experiment").addEventListener("click", () => {
-            const condition = document.getElementById("condition-selector").value;
+            const nudge = document.getElementById("nudge-selector").value;
             const errorMessage = document.getElementById("setup-error");
             errorMessage.hidden = true;
 
-            if (!validConditions.includes(condition)) {
-                errorMessage.textContent = "Please choose a condition first.";
+            if (!validNudges.includes(nudge)) {
+                errorMessage.textContent = "Please choose a nudge page first.";
                 errorMessage.hidden = false;
                 return;
             }
 
             try {
-                // Remember the condition when moving to an information page and back.
-                localStorage.setItem(storageKey, condition);
+                localStorage.setItem(nudgeStorageKey, nudge);
             } catch (error) {
-                errorMessage.textContent = "This browser cannot save the condition. Check its storage settings.";
+                errorMessage.textContent = "This browser cannot save the nudge page. Check its storage settings.";
                 errorMessage.hidden = false;
                 return;
             }
 
-            showExperiment(condition);
+            showNudge(nudge);
         });
 
-        // Return visits to index.html automatically restore the selected condition.
-        let savedCondition = null;
+        let savedNudge = null;
+        let savedSandwich = null;
+        let savedBanditUrl = null;
         try {
-            savedCondition = localStorage.getItem(storageKey);
+            savedNudge = localStorage.getItem(nudgeStorageKey);
+            if (!validNudges.includes(savedNudge)) {
+                savedNudge = localStorage.getItem(legacyNudgeStorageKey);
+            }
+            savedSandwich = localStorage.getItem(sandwichStorageKey);
+            savedBanditUrl = localStorage.getItem(banditUrlStorageKey);
         } catch (error) {
             // If storage is blocked, setup stays available.
         }
 
-        if (validConditions.includes(savedCondition)) {
-            showExperiment(savedCondition);
+        if (savedBanditUrl) {
+            document.getElementById("bandit-url").value = savedBanditUrl;
+        }
+
+        if (validNudges.includes(savedNudge)) {
+            showNudge(savedNudge);
         } else {
             setup.hidden = false;
+        }
+
+        if (validSandwiches.includes(savedSandwich)) {
+            showSandwich(savedSandwich);
         }
 
         // Researcher reset: tap the visible "Our Sandwiches" heading five times quickly.
@@ -441,9 +598,11 @@
 
                 if (tapCount >= 5) {
                     try {
-                        localStorage.removeItem(storageKey);
+                        localStorage.removeItem(nudgeStorageKey);
+                        localStorage.removeItem(legacyNudgeStorageKey);
+                        localStorage.removeItem(sandwichStorageKey);
                     } catch (error) {
-                        // Ignore storage errors; reloading will show setup if nothing was saved.
+                        // Reloading still resets the visible page when storage is unavailable.
                     }
                     window.location.reload();
                 }

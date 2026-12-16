@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Sandwiches - Anchoring</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="environmental-cost-chart/environmental-chart.css">
+    <link rel="stylesheet" href="nudge-page.css">
+</head>
+<body data-nudge-value="1">
+    <main class="container">
+        <header class="page-header">
+            <h1>Our Sandwiches</h1>
+            <p>Select one of the options below to view more information.</p>
+            <p><strong>We cannot guarantee the absence of allergens in any of our products. Cross Contamination is Possible.</strong></p>
+        </header>
+
+        <div class="image-row">
+            <div class="food-item">
+                <a href="PrawnMayo.html" class="food-image-link">
+                    <img src="Images/Prawnx3.png" width="200" height="200" alt="Prawn Mayo">
+                </a>
+                <div class="food-text">
+                    <h3>Prawn Mayo</h3>
+                    <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Crustaceans, Mustard, Egg.</p>
+                </div>
+            </div>
+
+            <div class="food-item">
+                <a href="EggCress.html" class="food-image-link">
+                    <img src="Images/EggCress.png" width="200" height="200" alt="Egg and Watercress">
+                </a>
+                <div class="food-text">
+                    <h3>Egg &amp; Watercress</h3>
+                    <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Mustard, Egg.</p>
+                </div>
+            </div>
+
+            <div class="food-item">
+                <a href="BLT.html" class="food-image-link">
+                    <img src="Images/BLT.png" width="200" height="200" alt="BLT">
+                </a>
+                <div class="food-text">
+                    <h3>BLT (Bacon, Lettuce, Tomato)</h3>
+                    <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Mustard, Egg.</p>
+                </div>
+            </div>
+
+            <div class="food-item">
+                <a href="CheesenOnion.html" class="food-image-link">
+                    <img src="Images/CheesenOnion.png" width="200" height="200" alt="Cheese and Red Onion">
+                </a>
+                <div class="food-text">
+                    <h3>Cheese &amp; Red Onion</h3>
+                    <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Mustard, Egg, Milk.</p>
+                </div>
+            </div>
+
+            <div class="food-item">
+                <a href="ChickenBacon.html" class="food-image-link">
+                    <img src="Images/ChickenBacon.png" width="200" height="200" alt="Chicken and Beechwood Smoked Bacon">
+                </a>
+                <div class="food-text">
+                    <h3>Chicken &amp; Beechwood Smoked Bacon</h3>
+                    <p class="allergens"><strong>Main Allergens:</strong> Wheat, Barley, Oatmeal, Mustard, Egg.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="positive-nudge">
+            <h1>Did you know? 🌱</h1>
+            <h2>Our BLT produces 67% less carbon emissions than our highest emission product.</h2>
+        </div>
+
+        <div class="environmental-chart nudge-page-chart"></div>
+    </main>
+
+    <details class="container researcher-controls">
+        <summary>Researcher controls</summary>
+        <label for="bandit-url">WebSocket server URL:</label>
+        <input id="bandit-url" type="url" value="ws://127.0.0.1:8765">
+        <button type="button" id="connect-bandit">Reconnect</button>
+        <button type="button" id="disconnect-bandit" disabled>Disconnect</button>
+        <p id="bandit-status" role="status" aria-live="polite">Connecting to bandit…</p>
+    </details>
+
+    <script src="environmental-cost-chart/environmental-data.js" defer></script>
+    <script src="environmental-cost-chart/environmental-chart.js" defer></script>
+    <script src="nudge-page.js" defer></script>
+</body>
+</html>
