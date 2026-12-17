@@ -4,6 +4,12 @@
     box-shadow: 0 0 0 6px rgba(21, 101, 192, 0.2);
 }
 
+body[data-nudge-value="5"] .bandit-selected .food-image-link,
+body[data-nudge-value="3"] .bandit-selected .food-image-link {
+    background-color: #d6eaff;
+    border-radius: 6px;
+}
+
 .nudge-page-chart {
     max-width: 850px;
     margin-left: auto;

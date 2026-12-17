@@ -73,7 +73,7 @@
             card.dataset.sandwich = sandwich.id;
 
             const link = document.createElement("a");
-            link.href = sandwich.href;
+            link.href = currentNudge ? sandwich.href : `${sandwich.href}?from=index`;
             link.className = "food-image-link";
 
             const image = document.createElement("img");
@@ -115,13 +115,49 @@
         return validNudges.includes(nudge) ? nudge : null;
     }
 
+    function updateAnchoringNudge(sandwichId) {
+        const nudge = document.getElementById("anchoring-nudge");
+        if (!nudge) return;
+
+        const data = window.sandwichEnvironmentalData;
+        const metrics = [
+            { key: "carbon", wording: "produces {percent}% less carbon emissions than our highest-emission sandwich" },
+            { key: "land", wording: "uses {percent}% less land than our highest land-use sandwich" },
+            { key: "water", wording: "uses {percent}% less water than our highest water-use sandwich" },
+            { key: "eutrophication", wording: "has a {percent}% lower eutrophication impact than our highest-impact sandwich" }
+        ];
+
+        for (const metric of metrics) {
+            const values = validSandwiches.map(id => data?.[id]?.[metric.key]);
+            if (values.some(value => typeof value !== "number" || !Number.isFinite(value) || value < 0)) {
+                nudge.hidden = true;
+                console.error(`Invalid environmental ${metric.key} data for the anchoring nudge.`);
+                return;
+            }
+
+            const maximum = Math.max(...values);
+            const percent = maximum > 0 ? Math.round((1 - data[sandwichId][metric.key] / maximum) * 100) : 0;
+            if (percent > 0) {
+                nudge.querySelector("h2").textContent =
+                    `Our ${data[sandwichId].name} ${metric.wording.replace("{percent}", percent)}.`;
+                nudge.hidden = false;
+                return;
+            }
+        }
+
+        nudge.hidden = true;
+        console.error(`No positive environmental comparison is available for ${sandwichId}.`);
+    }
+
     function applySandwich(sandwichId) {
         document.querySelectorAll(".food-item").forEach(card => {
             const link = card.querySelector("a[href]");
             const cardId = card.dataset.sandwich ||
                 sandwiches.find(sandwich => sandwich.href === link?.getAttribute("href"))?.id;
-            card.classList.toggle("bandit-selected", cardId === sandwichId);
+            card.classList.toggle("bandit-selected", currentNudge !== "1" && cardId === sandwichId);
         });
+
+        updateAnchoringNudge(sandwichId);
 
         const chart = document.querySelector(".environmental-chart");
         if (chart) {
@@ -189,12 +225,12 @@
                         return;
                     }
 
-                    applySandwich(sandwich);
+                    if (currentNudge) applySandwich(sandwich);
                     try {
                         localStorage.setItem(sandwichStorageKey, sandwich);
                         banditStatus.textContent = `Selected ${sandwiches.find(item => item.id === sandwich).name}.`;
                     } catch (error) {
-                        banditStatus.textContent = "Applied the sandwich signal, but could not save it in this browser.";
+                        banditStatus.textContent = "Received the sandwich signal, but could not save it in this browser.";
                     }
                     return;
                 }
@@ -261,6 +297,30 @@
     }
 
     renderMenu();
+    const startExperimentButton = document.getElementById("start-experiment");
+    if (startExperimentButton) {
+        startExperimentButton.addEventListener("click", () => {
+            const nudge = document.getElementById("nudge-selector").value;
+            const errorMessage = document.getElementById("setup-error");
+            errorMessage.hidden = true;
+
+            if (!validNudges.includes(nudge)) {
+                errorMessage.textContent = "Please choose a nudge page first.";
+                errorMessage.hidden = false;
+                return;
+            }
+
+            try {
+                localStorage.setItem(nudgeStorageKey, nudge);
+            } catch (error) {
+                errorMessage.textContent = "This browser cannot save the nudge page. Check its storage settings.";
+                errorMessage.hidden = false;
+                return;
+            }
+            window.location.replace(nudgePages[nudge]);
+        });
+    }
+
     connectBanditButton.addEventListener("click", connectToBandit);
     disconnectBanditButton.addEventListener("click", () => {
         const socket = banditSocket;
@@ -291,15 +351,15 @@
         const savedUrl = localStorage.getItem(banditUrlStorageKey);
         const savedSandwich = normalizeSandwich(localStorage.getItem(sandwichStorageKey));
         if (savedUrl) banditUrlInput.value = savedUrl;
-        if (savedSandwich) applySandwich(savedSandwich);
+        if (currentNudge && savedSandwich) applySandwich(savedSandwich);
     } catch (error) {
         banditStatus.textContent = "Could not restore saved experiment selections in this browser.";
     }
 
-    if (validNudges.includes(savedNudge) && savedNudge !== currentNudge) {
+    if (currentNudge && validNudges.includes(savedNudge) && savedNudge !== currentNudge) {
         window.location.replace(nudgePages[savedNudge]);
         return;
     }
 
-    connectToBandit();
+    if (currentNudge) connectToBandit();
 })();

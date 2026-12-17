@@ -21,7 +21,8 @@ try {
     console.error("Could not read the saved nudge page for back navigation.", error);
 }
 
-const returnPage = nudgePages[savedNudge] || "index.html";
+const fromIndex = new URLSearchParams(window.location.search).get("from") === "index";
+const returnPage = fromIndex ? "index.html" : nudgePages[savedNudge] || "index.html";
 document.querySelectorAll('a[href="index.html"]').forEach(link => {
     link.href = returnPage;
 });
